@@ -2,7 +2,7 @@ pipeline {
 	agent {
 		docker {
 			registryUrl 'https://ci.trafficserver.apache.org/'
-			image 'ci.trafficserver.apache.org/ats/rockylinux:8'
+			image 'ci.trafficserver.apache.org/ats/fedora:45'
 			args '--init --cap-add=SYS_PTRACE --network=host -v ${HOME}/ccache:/tmp/ccache:rw'
 			label 'branch'
 		}
@@ -82,9 +82,6 @@ pipeline {
 						set -x
 						set -e
 
-						source /opt/rh/gcc-toolset-11/enable
-						sudo update-crypto-policies --set LEGACY
-
 						# We want to pick up the OpenSSL-QUIC version
 						# of curl in /opt/bin. The HTTP/3 AuTests depend
 						# upon this, so update the PATH accordingly.
@@ -150,7 +147,6 @@ pipeline {
 					sh '''#!/bin/bash
 						set -x
 						set -e
-						source /opt/rh/gcc-toolset-11/enable
 
 						# Create a base tracefile before the tests are run.
 						lcov \
@@ -172,12 +168,11 @@ pipeline {
 						set -e
 						NPROC=$(nproc)
 						[ "${RUN_UNIT_TESTS}" == "true" ] || exit 0
-						source /opt/rh/gcc-toolset-11/enable
 
 						if [ -d cmake ]
 						then
 							pushd build
-							ctest -B build -j${NRPOC} \
+							ctest -j${NPROC} \
 								--output-on-failure \
 								--no-compress-output \
 								-T test
@@ -242,7 +237,6 @@ pipeline {
 					sh '''#!/bin/bash
 						set -x
 						set -e
-						source /opt/rh/gcc-toolset-11/enable
 
 						# Use `.` for --directory, not `pwd`. For some reason that seems
 						# important. It makes header files processed better.

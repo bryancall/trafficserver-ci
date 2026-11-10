@@ -35,6 +35,7 @@ def doParallelBuilds() {
 							string(name: 'FEATURES', value: env.FEATURES),
 							string(name: 'GITHUB_URL', value: env.GITHUB_URL),
 							string(name: 'GITHUB_BRANCH', value: env.GITHUB_BRANCH),
+							string(name: 'SHA1', value: env.SHA1),
 							string(name: 'DISTRO', value: distro),
 							string(name: 'COMPILER', value: compiler),
 							string(name: 'TYPE', value: type)
